@@ -24,11 +24,9 @@ The central hypothesis is that intelligence can grow by recursively applying sha
 
 In my previous articles, [Recursive Abstraction: Could Intelligence Be Fractal?](/posts/recursive-abstraction-could-intelligence-be-fractal/) and [Graph-Constrained Micro-Agents](/posts/graph-constrained-micro-agents/), I explored how intelligence might grow through recursive abstraction and how graphs could represent such structures. Here, I want to explore the neural architecture that could make this possible.
 
-Part of my inspiration comes from the Buddhist concept of dependent origination (缘起):
+Part of my inspiration comes from the Buddhist concept of dependent origination (缘起), which emphasizes that phenomena arise through conditions and relationships rather than existing independently.
 
-> When this exists, that exists; when this arises, that arises. When this does not exist, that does not exist; when this ceases, that ceases.
-
-The philosophical intuition is that phenomena arise through relationships and conditions. Transformers also construct contextual representations through interactions between tokens. Although attention does not establish causality, this inspires me to reconsider the connection between relationships and operations.
+This philosophical perspective led me to explore whether knowledge and operations could be understood within a unified relational framework.
 
 Consider the relationship `a + b = c`. Given `a` and `b`, we derive `c`; given `a` and `c`, we derive `b`. Addition and subtraction are different ways of resolving the same relationship under different conditions.
 

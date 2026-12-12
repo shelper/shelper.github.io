@@ -31,6 +31,17 @@ jobs:
       - name: Build
         run: hugo --minify
 
+      - name: Setup Node for Mermaid
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@11.12.0
+
+      - name: Render Mermaid diagrams
+        run: python3 scripts/render-mermaid.py public
+
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         if: github.ref == 'refs/heads/main'

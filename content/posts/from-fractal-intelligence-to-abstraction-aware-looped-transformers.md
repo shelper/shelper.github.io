@@ -58,9 +58,16 @@ This is what I mean by fractal-like intelligence—not an exact mathematical fra
 
 A conventional Transformer typically applies independently parameterized layers. A Looped Transformer instead repeatedly applies a shared computational block:
 
-```text
-Conventional: Input → F₁ → F₂ → F₃ → Output
-Looped:       Input → Fθ → Fθ → Fθ → Output
+```mermaid
+flowchart TB
+    subgraph Conventional["Conventional Transformer: independent parameters"]
+        direction LR
+        I1["Input"] --> A["F₁"] --> B["F₂"] --> C["F₃"] --> O1["Output"]
+    end
+    subgraph Looped["Looped Transformer: shared parameters"]
+        direction LR
+        I2["Input"] --> D["Fθ"] --> E["Fθ"] --> F["Fθ"] --> O2["Output"]
+    end
 ```
 
 Shared recurrent computation can increase effective computational depth without proportionally increasing parameter count [1–3]. But repeating computation is not the same as constructing or navigating abstractions.
@@ -70,12 +77,22 @@ I envision two interacting dimensions:
 - **Horizontal recurrence:** reasoning repeatedly within the current abstraction scope.
 - **Vertical recursion:** constructing, expanding, and navigating abstractions across scopes.
 
-```text
-Delivery plan    Fθ → Fθ → Fθ
-                       ↕
-Routes           Fθ → Fθ → Fθ
-                       ↕
-Road segments    Fθ → Fθ → Fθ
+```mermaid
+flowchart TB
+    subgraph L2["Delivery plan"]
+        direction LR
+        C1["Fθ"] --> C2["Fθ"] --> C3["Fθ"]
+    end
+    subgraph L1["Routes"]
+        direction LR
+        B1["Fθ"] --> B2["Fθ"] --> B3["Fθ"]
+    end
+    subgraph L0["Road segments"]
+        direction LR
+        A1["Fθ"] --> A2["Fθ"] --> A3["Fθ"]
+    end
+    L2 <-->|Abstract / Expand| L1
+    L1 <-->|Abstract / Expand| L0
 ```
 
 When comparing delivery plans, the model might recognize that a route needs further investigation, expand it into road segments, resolve the problem, and return to the original decision.
@@ -90,12 +107,13 @@ The Universal Transformer explores adaptive recurrent computation [4], while the
 
 A graph can represent a road, an entire route, or a delivery plan. It can also represent an operation composed of other operations:
 
-```text
-PlanDelivery
-    ├── SelectDestinations
-    ├── FindRoutes
-    ├── EvaluateCosts
-    └── OptimizeSchedule
+```mermaid
+flowchart TD
+    P["PlanDelivery"]
+    P --> A["SelectDestinations"]
+    P --> B["FindRoutes"]
+    P --> C["EvaluateCosts"]
+    P --> D["OptimizeSchedule"]
 ```
 
 Once encapsulated with an appropriate interface, `PlanDelivery` can become a single operation in a higher-level graph, such as a fleet-management plan.
@@ -108,17 +126,19 @@ I envision three semantic views of a unified hierarchical graph:
 | Operation Graph | Capability memory | Primitive and composite operations, interfaces, and reusable abstractions |
 | Execution Graph | Working memory | Active goals, subgoals, intermediate results, dependencies, and current reasoning scope |
 
-```text
-        Abstraction-Aware Looped Transformer
-         Reason · Reflect · Abstract · Control
-                    │             ▲
-               API requests   Linearized context
-                    ▼             │
-              Adaptive Graph Engine
-                         ↕
-        ┌────────────────┼────────────────┐
-        │                │                │
-   World Graph     Operation Graph   Execution Graph
+```mermaid
+flowchart TD
+    T["Abstraction-Aware Looped Transformer"]
+    T -->|API requests| E["Adaptive Graph Engine"]
+    E -->|Linearized context| T
+    subgraph M["Hierarchical Graph Memory"]
+        W["World Graph"]
+        O["Operation Graph"]
+        X["Execution Graph"]
+    end
+    E <--> W
+    E <--> O
+    E <--> X
 ```
 
 The Graph Engine is more than a serializer. It exposes operations through which the model can interact with its memory. For example, a conceptual API might include:
@@ -157,8 +177,12 @@ The internal hidden state supports fine-grained neural computation; the Executio
 
 The three views can also exchange information. Useful reasoning procedures can be evaluated and promoted from the Execution Graph into the Operation Graph; reliable new facts can update the World Graph.
 
-```text
-Reason → Compose → Abstract → Evaluate → Store → Reuse
+```mermaid
+flowchart TD
+    R["Reason"] --> C["Compose"] --> A["Abstract"] --> V["Evaluate"]
+    V -->|Reusable operation| O["Store in Operation Graph"]
+    O --> U["Reuse"] --> R
+    V -->|Reliable new fact| W["Update World Graph"]
 ```
 
 This creates a path for accumulating capabilities outside the neural weights.
@@ -177,12 +201,18 @@ The separation cannot be absolute: reasoning ability itself contains procedural 
 
 I would start with a small Looped Transformer and synthetic graph environments. Train the model to compare, select, compose, and resolve dependencies, then test it on unfamiliar domains and deeper compositions of operations.
 
-```text
-Training: Level 0 → Level 1 → Level 2
-
-              Freeze weights θ
-
-Testing:  Level 3 → Level 4 → Level 5
+```mermaid
+flowchart TD
+    subgraph Train["Training: known abstraction levels"]
+        direction LR
+        A["Level 0"] --> B["Level 1"] --> C["Level 2"]
+    end
+    F["Freeze model weights θ"]
+    subgraph Test["Testing: unseen abstraction levels"]
+        direction LR
+        D["Level 3"] --> E["Level 4"] --> G["Level 5"]
+    end
+    Train --> F --> Test
 ```
 
 Abstraction depth is defined here by the nesting of operations, not merely the number of reasoning steps.

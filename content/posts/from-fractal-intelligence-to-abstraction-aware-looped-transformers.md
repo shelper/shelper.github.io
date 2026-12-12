@@ -10,253 +10,174 @@ description: "A fractal-inspired neural architecture that learns to navigate abs
 
 *Can a neural network learn to navigate and construct its own layers of abstraction?*
 
-In my previous articles, [Recursive Abstraction: Could Intelligence Be Fractal?](/posts/recursive-abstraction-could-intelligence-be-fractal/) and [Graph-Constrained Micro-Agents](/posts/graph-constrained-micro-agents/), I explored two related ideas: intelligence may exhibit a fractal-like structure through recursive abstraction, and graphs may provide a natural representation of knowledge and operations.
+## TL;DR
 
-These ideas lead me to a more fundamental question:
+This article proposes a fractal-inspired AI architecture with three core components:
 
-**If intelligence exhibits self-similarity across abstraction levels, could we explicitly design a neural network architecture that reflects this property?**
+- **Abstraction-Aware Looped Transformer:** a shared neural reasoning engine trained to perform recursive operations, recognize abstraction levels, and decide when, where, and why to continue computation.
+- **Hierarchical Graph Memory:** a graph representing knowledge (World Graph), reusable capabilities (Operation Graph), and current reasoning state (Execution Graph) across abstraction levels.
+- **Adaptive Graph Engine:** an interface that exposes APIs for querying, navigating, expanding, constructing, and updating abstractions, and dynamically linearizes relevant subgraphs into input sequences for the Transformer.
 
-Looped Transformers offer an interesting starting point.
+The central hypothesis is that intelligence can grow by recursively applying shared computational mechanisms to increasingly sophisticated abstractions, while partially decoupling memory from reasoning.
 
-## 1. Relationships, Memory, and Operations
+## 1. Intelligence as Memory and Operations
+
+In my previous articles, [Recursive Abstraction: Could Intelligence Be Fractal?](/posts/recursive-abstraction-could-intelligence-be-fractal/) and [Graph-Constrained Micro-Agents](/posts/graph-constrained-micro-agents/), I explored how intelligence might grow through recursive abstraction and how graphs could represent such structures. Here, I want to explore the neural architecture that could make this possible.
 
 Part of my inspiration comes from the Buddhist concept of dependent origination (缘起):
 
-> When this exists, that exists; when this arises, that arises. When this ceases, that ceases.
+> When this exists, that exists; when this arises, that arises. When this does not exist, that does not exist; when this ceases, that ceases.
 
-The philosophical intuition is that phenomena arise through conditions and relationships rather than existing independently.
+The philosophical intuition is that phenomena arise through relationships and conditions. Transformers also construct contextual representations through interactions between tokens. Although attention does not establish causality, this inspires me to reconsider the connection between relationships and operations.
 
-Interestingly, Transformers also construct contextual representations through interactions between tokens. Although attention is not equivalent to causality, this inspires me to reconsider the connection between relationships and operations.
+Consider the relationship `a + b = c`. Given `a` and `b`, we derive `c`; given `a` and `c`, we derive `b`. Addition and subtraction are different ways of resolving the same relationship under different conditions.
 
-Consider a simple mathematical relationship:
+Relationships describe constraints; operations resolve or transform them. The two may be described within a common computational framework.
 
-`a + b = c`
+From this perspective, much of intelligence can be described through **memory and operations**. Memory represents knowledge, relationships, and constraints. Operations derive, transform, and construct relationships.
 
-Given `a` and `b`, we can derive `c`. Given `a` and `c`, we can derive `b`.
+Even abstraction, planning, reflection, and control can be understood as operations. Most importantly, operations themselves can become the objects of other operations.
 
-Addition and subtraction can be understood as different ways of resolving the same relationship under different conditions.
+## 2. Why Intelligence Might Be Fractal
 
-A relationship describes constraints between variables, while an operation is a computational process that resolves or transforms relationships. The two may be described within a unified computational framework.
+Imagine planning a delivery. You first decide which destinations to visit and in what order. You do not immediately examine every road. But if a route is blocked, you investigate its individual road segments, find an alternative, and return to the overall plan.
 
-From this perspective, much of intelligence can be described through two fundamental components:
+| Operation | Road level | Route level | Delivery level |
+| --- | --- | --- | --- |
+| Compare | Road segments | Routes | Plans |
+| Compose | Roads into routes | Routes into trips | Trips into schedules |
+| Evaluate | Travel time | Route efficiency | Delivery performance |
 
-- **Memory:** existing knowledge, relationships, and constraints.
-- **Operations:** the ability to derive, transform, and construct relationships.
+The objects change, but similar computational patterns recur at each level. Their concrete implementations need not be identical.
 
-Even abstraction, planning, reflection, and control can themselves be understood as operations. Abstraction extracts common structures, planning composes operations, reflection evaluates reasoning, and control determines what to do next.
+Software engineering follows the same principle: instructions become functions, functions become modules, and modules become systems. A useful composition can be encapsulated as a single reusable operation and become a building block for the next level.
 
-What makes intelligence particularly interesting is that **operations themselves can become the objects of other operations.**
+This is what I mean by fractal-like intelligence—not an exact mathematical fractal, but structural self-similarity across abstraction levels.
 
-## 2. The Fractal Nature of Abstraction
+**Could the same learned computational mechanism operate across these levels and recursively construct new abstractions?**
 
-Consider how we construct software:
+## 3. Making Looped Transformers Abstraction-Aware
+
+A conventional Transformer typically applies independently parameterized layers. A Looped Transformer instead repeatedly applies a shared computational block:
 
 ```text
-Instructions → Functions → Modules → Systems
+Conventional: Input → F₁ → F₂ → F₃ → Output
+Looped:       Input → Fθ → Fθ → Fθ → Output
 ```
 
-At different abstraction levels, we perform structurally similar operations:
+Shared recurrent computation can increase effective computational depth without proportionally increasing parameter count [1–3]. But repeating computation is not the same as constructing or navigating abstractions.
 
-| Operation | Lower abstraction | Higher abstraction |
+I envision two interacting dimensions:
+
+- **Horizontal recurrence:** reasoning repeatedly within the current abstraction scope.
+- **Vertical recursion:** constructing, expanding, and navigating abstractions across scopes.
+
+```text
+Delivery plan    Fθ → Fθ → Fθ
+                       ↕
+Routes           Fθ → Fθ → Fθ
+                       ↕
+Road segments    Fθ → Fθ → Fθ
+```
+
+When comparing delivery plans, the model might recognize that a route needs further investigation, expand it into road segments, resolve the problem, and return to the original decision.
+
+The key is that the model learns to control both dimensions. It can reason, reflect on progress, request more context, abstract a useful composition, expand an existing abstraction, or halt. Since reflection and control are themselves operations, the same shared neural mechanism could potentially learn them.
+
+I tentatively call this an **Abstraction-Aware Looped Transformer (AALT)**. Awareness means that the model uses an explicit representation of its current scope, objective, and reasoning progress to regulate its computation; it does not imply consciousness.
+
+The Universal Transformer explores adaptive recurrent computation [4], while the Hierarchical Reasoning Model explores interactions between two recurrent computational levels [5]. My question is whether a shared neural mechanism can learn to navigate and construct semantic abstraction levels dynamically, rather than being limited to a predefined hierarchy.
+
+## 4. Graph Memory and the Graph Engine
+
+A graph can represent a road, an entire route, or a delivery plan. It can also represent an operation composed of other operations:
+
+```text
+PlanDelivery
+    ├── SelectDestinations
+    ├── FindRoutes
+    ├── EvaluateCosts
+    └── OptimizeSchedule
+```
+
+Once encapsulated with an appropriate interface, `PlanDelivery` can become a single operation in a higher-level graph, such as a fleet-management plan.
+
+I envision three semantic views of a unified hierarchical graph:
+
+| Graph | Memory role | Represents |
 | --- | --- | --- |
-| Compare | Values | Algorithms |
-| Compose | Instructions | Modules |
-| Select | Objects | Strategies |
-| Evaluate | Results | Architectures |
-| Abstract | Data patterns | Reasoning procedures |
-
-The objects become increasingly abstract, and the specific implementations may differ, but the operations exhibit structural similarities.
-
-Mathematics provides another example, for natural-number repetitions:
+| World Graph | Knowledge memory | Facts, concepts, relationships, and constraints |
+| Operation Graph | Capability memory | Primitive and composite operations, interfaces, and reusable abstractions |
+| Execution Graph | Working memory | Active goals, subgoals, intermediate results, dependencies, and current reasoning scope |
 
 ```text
-Repeated addition       → Multiplication
-Repeated multiplication → Exponentiation
-```
-
-Once a composition of operations is encapsulated as a new abstraction, it can become an independent operation used to construct further abstractions.
-
-This is what I mean by fractal-like intelligence. It does not imply a mathematical fractal with exact self-similarity, but a computational structure in which similar patterns recur across abstraction levels.
-
-This self-similarity motivates an architectural hypothesis:
-
-**Intelligence may not require an entirely new computational mechanism at every abstraction level. A shared mechanism could recursively compose, encapsulate, and reuse existing operations.**
-
-## 3. Abstraction-Aware Looped Transformers
-
-A conventional Transformer typically applies a sequence of independently parameterized layers:
-
-```text
-Input → F₁ → F₂ → F₃ → Output
-```
-
-A Looped Transformer repeatedly applies a shared computational block:
-
-```text
-Input → Fθ → Fθ → Fθ → Output
-```
-
-Existing research demonstrates that shared recurrent computation can increase effective computational depth without proportionally increasing parameter count, and can benefit certain reasoning tasks [1–3].
-
-If intelligence exhibits self-similarity across abstraction levels, shared neural computation seems like a natural architectural choice.
-
-However, **repeating computation is not the same as recursively constructing abstractions.**
-
-Imagine a software engineer investigating a performance problem. The engineer starts at the system level, identifies a bottleneck, examines specific modules and functions, and eventually returns to the system level to evaluate the solution.
-
-Throughout this process, the engineer repeatedly compares, selects, analyzes, and evaluates. But the engineer also determines which abstraction level is appropriate and why additional computation is necessary.
-
-Could we train a Looped Transformer to do something similar?
-
-I envision two interacting dimensions of computation:
-
-- **Horizontal recurrence:** repeatedly applying a shared computational mechanism within the current abstraction level.
-- **Vertical recursion:** constructing, expanding, and navigating abstractions across levels.
-
-```text
-Level 2: Strategies
-         Fθ → Fθ → Fθ
-              ↕
-       Abstract / Expand
-              ↕
-Level 1: Composite operations
-         Fθ → Fθ → Fθ
-              ↕
-       Abstract / Expand
-              ↕
-Level 0: Primitive operations
-         Fθ → Fθ → Fθ
-```
-
-More importantly, the model should learn to control both dimensions.
-
-At each iteration, the model would determine its next operation based on its current objective, abstraction scope, and reasoning progress:
-
-| Operation | Purpose |
-| --- | --- |
-| Reason | Continue reasoning at the current abstraction level |
-| Reflect | Evaluate progress and the need for further computation |
-| Abstract | Encapsulate existing operations into a new abstraction |
-| Expand | Expose the internal structure of an abstraction |
-| Halt | Stop when the objective is achieved or the computational budget is exhausted |
-
-Since reflection and control are themselves operations, they could potentially be learned and implemented by the same shared neural mechanism.
-
-I would tentatively call this an **Abstraction-Aware Looped Transformer (AALT).**
-
-The Universal Transformer explores adaptive recurrent computation [4], while the Hierarchical Reasoning Model explores recurrent interactions between two computational levels [5].
-
-What I want to investigate further is whether a shared neural mechanism can explicitly recognize, select, and construct semantic abstraction levels, rather than being restricted to a predefined hierarchy.
-
-Awareness and reflection here do not imply subjective consciousness. They refer to the model's ability to use a representation of its own computational state to regulate subsequent computation.
-
-The model would not merely loop because its architecture tells it to. It would learn when to loop, at which abstraction level, and what further computation is intended to accomplish.
-
-This makes fractal-like organization an explicit architectural design principle.
-
-## 4. Partially Decoupling Memory from Reasoning
-
-If similar computational mechanisms can operate across abstraction levels, could they also operate across domains?
-
-Consider dependency resolution:
-
-```text
-Software:       Package A requires Package B
-Manufacturing:  Process A requires Process B
-Management:     Task A requires Task B
-```
-
-The domain semantics differ, but if the dependency relationships have the same logical properties, the same dependency-resolution algorithm can be applied.
-
-This motivates a distinction between three kinds of knowledge:
-
-- **Factual knowledge:** information about particular entities.
-- **Domain knowledge:** domain-specific rules and constraints.
-- **Procedural knowledge:** methods of operation and their conditions of applicability.
-
-Today's large language models encode substantial amounts of all three within their parameters.
-
-Could we externalize factual knowledge, domain rules, and previously discovered reusable operations wherever practical, while training a neural network primarily to understand, select, and compose these operations?
-
-The separation cannot be absolute, since reasoning ability itself contains procedural knowledge.
-
-Nevertheless, even partial decoupling could allow a shared reasoning engine to operate across domains and abstraction levels without retraining the entire network for every new fact or capability.
-
-The knowledge can change. The representation can change. The underlying reasoning mechanism can remain relatively stable.
-
-## 5. Graphs as the Memory of Recursive Abstraction
-
-Graphs provide a natural representation for this architecture because an entire subgraph can be encapsulated as a higher-level node.
-
-Consider a reusable decision-making operation:
-
-```text
-FindBestCandidate
-    ├── Filter
-    ├── Evaluate
-    ├── Rank
-    └── Select
-```
-
-The entire operation can be represented as a node with defined inputs, outputs, applicable conditions, and internal structure.
-
-Whether selecting a product, optimizing an engineering design, or allocating computational resources, the evaluation criteria may change while the overall operational structure remains useful.
-
-The reasoning engine can manipulate this abstraction directly or expand it when more detail is needed.
-
-Building on my earlier graph-constrained micro-agent architecture, I envision three complementary graph views:
-
-| Graph | Represents |
-| --- | --- |
-| World Graph | What the system knows |
-| Operation Graph | What the system can do |
-| Execution Graph | What the system is currently doing |
-
-These could be different semantic views of a unified graph rather than three independent data structures.
-
-The architecture can be illustrated as follows:
-
-```text
-                    Goal / Task
-                         │
-                         ▼
-       Abstraction-Aware Looped Transformer
-       ┌───────────────────────────────────┐
-       │ Shared computation Fθ             │
-       │ Reason · Reflect · Control        │
-       │ Abstract · Expand · Halt          │
-       └───────────────────────────────────┘
-                         ↕
-               Adaptive Graph Engine
+        Abstraction-Aware Looped Transformer
+         Reason · Reflect · Abstract · Control
+                    │             ▲
+               API requests   Linearized context
+                    ▼             │
+              Adaptive Graph Engine
                          ↕
         ┌────────────────┼────────────────┐
         │                │                │
    World Graph     Operation Graph   Execution Graph
 ```
 
-The Graph Engine dynamically selects and linearizes relevant subgraphs, providing the model with its current abstraction scope, objective, constraints, and execution state. It then updates the graph according to the operations proposed by the model and accepted by the runtime.
+The Graph Engine is more than a serializer. It exposes operations through which the model can interact with its memory. For example, a conceptual API might include:
 
-When the model discovers a useful composition of operations, it can be encapsulated and stored in the Operation Graph, becoming a building block for future reasoning.
+```python
+query(conditions)
+get_context(scope)
+expand(node_id)
+abstract(subgraph)
+register_operation(operation)
+update_graph(changes)
+```
+
+The engine selects relevant subgraphs and converts them into sequential representations that preserve the relationships, identifiers, and abstraction boundaries needed by the Transformer. The model can request a different view or scope when necessary. The runtime executes accepted requests and returns the updated context.
+
+### Execution Graph as external working memory
+
+A Looped Transformer maintains an internal hidden state during recurrent computation. But it need not keep the entire task-level reasoning process in that state.
+
+For example, while comparing delivery routes, the model could maintain the following structured state:
+
+```text
+CompareDeliveryRoutes
+├── Goal: Minimize travel time
+├── Route A: 25 min
+├── Route B: In progress
+│   ├── Segment 1: 10 min
+│   └── Segment 2: Unknown
+├── Current focus: Route B / Segment 2
+└── Next step: Complete Route B evaluation
+```
+
+The model can save intermediate results, investigate a subgoal, retrieve earlier findings, and resume its parent task at the appropriate abstraction level. This makes reasoning state explicit and potentially resumable across separate model calls.
+
+The internal hidden state supports fine-grained neural computation; the Execution Graph supports structured, task-level working memory. There is no need to serialize every hidden-state iteration into the graph. Only information useful for subsequent reasoning needs to be externalized.
+
+The three views can also exchange information. Useful reasoning procedures can be evaluated and promoted from the Execution Graph into the Operation Graph; reliable new facts can update the World Graph.
 
 ```text
 Reason → Compose → Abstract → Evaluate → Store → Reuse
 ```
 
-Abstraction here is not merely about hiding details. It is about preserving the semantics and operational interfaces that remain useful for future tasks.
+This creates a path for accumulating capabilities outside the neural weights.
 
-The graph provides recursive structure and persistent memory. The Looped Transformer provides shared computation. Abstraction awareness enables the model to navigate, control, and construct that structure.
+## 5. Partially Decoupling Memory from Reasoning
 
-## 6. From Philosophy to a Testable Hypothesis
+If a road is permanently closed, a navigation system updates its map rather than relearning its route-planning algorithm. Could neural reasoning work similarly?
 
-The central hypothesis is:
+Dependency resolution in software, manufacturing, and project management can use the same algorithm when the relationships obey the same rules.
 
-**A shared, abstraction-aware recurrent neural network can learn operations that transfer across domains and abstraction levels, and improve reasoning through self-regulated computation and the construction of reusable abstractions.**
+Rather than encoding every fact, rule, and skill in neural parameters, we could externalize much of this knowledge in the graph and train the neural network primarily to learn transferable operations and how to select, compose, and apply them.
 
-I would start with a small Looped Transformer and synthetic graph environments.
+The separation cannot be absolute: reasoning ability itself contains procedural knowledge. But even partial decoupling could allow the system to acquire new knowledge and reusable capabilities without retraining the entire network.
 
-For example, train the model to compare, select, compose, and resolve dependencies, then combine these primitive operations into higher-level operations with similar relational structures.
+## 6. From an Idea to a Testable Hypothesis
 
-A particularly interesting experiment would train the model on lower abstraction levels, freeze its parameters, and evaluate it on unfamiliar tasks involving deeper compositions of operations.
+I would start with a small Looped Transformer and synthetic graph environments. Train the model to compare, select, compose, and resolve dependencies, then test it on unfamiliar domains and deeper compositions of operations.
 
 ```text
 Training: Level 0 → Level 1 → Level 2
@@ -266,37 +187,25 @@ Training: Level 0 → Level 1 → Level 2
 Testing:  Level 3 → Level 4 → Level 5
 ```
 
-Here, abstraction levels are defined by the depth of recursive operation composition, not simply by the number of reasoning steps.
-
-The experiments could investigate the following questions:
+Abstraction depth is defined here by the nesting of operations, not merely the number of reasoning steps.
 
 | Hypothesis | Experimental test |
 | --- | --- |
 | Cross-domain transfer | Change domain semantics while preserving relational structure |
-| Abstraction generalization | Test on previously unseen abstraction depths |
-| Abstraction awareness | Evaluate the selection and transition of abstraction scopes |
-| Memory decoupling | Replace external knowledge while keeping weights frozen |
-| Recursive learning | Measure the benefit of newly discovered operations on future tasks |
+| Abstraction generalization | Test on unseen abstraction depths |
+| Abstraction awareness | Evaluate scope selection, transitions, and loop allocation |
+| External memory | Replace knowledge with frozen weights; test interruption and task resumption |
+| Recursive learning | Measure whether discovered operations improve future tasks |
 
-The proposed architecture should be compared against conventional Transformers, fixed-loop Transformers, adaptive-loop Transformers, and models with external graph memory but without explicit abstraction awareness, under comparable parameter budgets, computational costs, and access to external knowledge.
+Compare against conventional, fixed-loop, and adaptive-loop Transformers with equivalent access to graph memory, including ablations of explicit abstraction awareness and external working memory. Control parameter counts, training data, and total computational cost, including graph operations.
 
-If the model generalizes more effectively to unfamiliar abstraction levels and reduces the cost of future reasoning through accumulated operations, the results would support the architectural hypothesis.
-
-Conversely, if shared computation fails to generalize to new abstraction levels, or explicit abstraction mechanisms provide no measurable benefits, the hypothesis would need to be reconsidered.
+If the architecture improves generalization and reasoning efficiency, the results would support the hypothesis. If shared computation cannot generalize to deeper abstractions, or explicit abstraction mechanisms bring no measurable benefit, the hypothesis would need to be reconsidered.
 
 ## Final Thoughts
 
-This perspective suggests three partially independent but interacting dimensions along which intelligence can scale:
+This perspective suggests three partially independent dimensions of intelligence scaling: **knowledge capacity** through external memory, **reasoning depth** through recurrent computation, and **abstraction capacity** through constructing and reusing operations.
 
-| Dimension | Potential scaling mechanism |
-| --- | --- |
-| Knowledge capacity | Expanding external memory |
-| Reasoning depth | Increasing recurrent computation |
-| Abstraction capacity | Constructing and reusing higher-level operations |
-
-Rather than relying primarily on larger neural networks to improve all three, a fractal-inspired architecture could allow these capabilities to grow through different mechanisms.
-
-What interests me most is not whether a Looped Transformer can execute more reasoning steps, but whether it can learn to understand and control the structure of its own reasoning.
+The graph provides the recursive structure and memory. The Looped Transformer provides shared computation. The Graph Engine connects them, enabling the model to navigate, control, and construct abstractions.
 
 **Intelligence should not be merely recursive computation, but recursive computation that learns to navigate, construct, and improve its own layers of abstraction.**
 

@@ -9,13 +9,67 @@
       <link>https://shelper.github.io/profile.png</link>
     </image>
     <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Wed, 18 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>abstraction</title>
       <link>https://shelper.github.io/tags/abstraction/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       
       <guid>https://shelper.github.io/tags/abstraction/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>fractals</title>
+      <link>https://shelper.github.io/tags/fractals/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/fractals/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>graphs</title>
+      <link>https://shelper.github.io/tags/graphs/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/graphs/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>intelligence</title>
+      <link>https://shelper.github.io/tags/intelligence/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/intelligence/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>LLMs</title>
+      <link>https://shelper.github.io/tags/llms/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/llms/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>reasoning</title>
+      <link>https://shelper.github.io/tags/reasoning/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/reasoning/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>transformers</title>
+      <link>https://shelper.github.io/tags/transformers/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/transformers/</guid>
       <description></description>
     </item>
     
@@ -65,47 +119,11 @@
     </item>
     
     <item>
-      <title>fractals</title>
-      <link>https://shelper.github.io/tags/fractals/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://shelper.github.io/tags/fractals/</guid>
-      <description></description>
-    </item>
-    
-    <item>
       <title>functional programming</title>
       <link>https://shelper.github.io/tags/functional-programming/</link>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://shelper.github.io/tags/functional-programming/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>graphs</title>
-      <link>https://shelper.github.io/tags/graphs/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://shelper.github.io/tags/graphs/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>intelligence</title>
-      <link>https://shelper.github.io/tags/intelligence/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://shelper.github.io/tags/intelligence/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>LLMs</title>
-      <link>https://shelper.github.io/tags/llms/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://shelper.github.io/tags/llms/</guid>
       <description></description>
     </item>
     

@@ -9,7 +9,16 @@
       <link>https://shelper.github.io/profile.png</link>
     </image>
     <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Wed, 18 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>From Fractal Intelligence to Abstraction-Aware Looped Transformers</title>
+      <link>https://shelper.github.io/posts/from-fractal-intelligence-to-abstraction-aware-looped-transformers/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/posts/from-fractal-intelligence-to-abstraction-aware-looped-transformers/</guid>
+      <description>A fractal-inspired neural architecture that learns to navigate abstraction levels, regulate recurrent computation, and construct reusable operations.</description>
+    </item>
+    
     <item>
       <title>Graph-Constrained Micro-Agents: A Model Harness for Reliable Intelligence</title>
       <link>https://shelper.github.io/posts/graph-constrained-micro-agents/</link>

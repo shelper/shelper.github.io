@@ -126,7 +126,7 @@ flowchart LR
     A -->|Learning and cognitive tools| H
 ```
 
-This creates a potentially compounding feedback loop. Human intelligence enables us to leverage AI more effectively, and AI helps us expand our cognitive boundaries, allowing us to understand and leverage even more sophisticated AI.
+This creates a virtuous cycle. Human intelligence enables us to leverage AI more effectively, and AI helps us expand our cognitive boundaries, allowing us to understand and leverage even more sophisticated AI.
 
 The progress of artificial intelligence and the development of human intelligence need not be competing forces. They can reinforce each other.
 

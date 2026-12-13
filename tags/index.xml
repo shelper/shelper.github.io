@@ -9,7 +9,52 @@
       <link>https://shelper.github.io/profile.png</link>
     </image>
     <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI</title>
+      <link>https://shelper.github.io/tags/ai/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/ai/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>AI agents</title>
+      <link>https://shelper.github.io/tags/ai-agents/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/ai-agents/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>cognition</title>
+      <link>https://shelper.github.io/tags/cognition/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/cognition/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>future of work</title>
+      <link>https://shelper.github.io/tags/future-of-work/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/future-of-work/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>human intelligence</title>
+      <link>https://shelper.github.io/tags/human-intelligence/</link>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/tags/human-intelligence/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>abstraction</title>
       <link>https://shelper.github.io/tags/abstraction/</link>
@@ -79,15 +124,6 @@
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://shelper.github.io/tags/agents/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>AI agents</title>
-      <link>https://shelper.github.io/tags/ai-agents/</link>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://shelper.github.io/tags/ai-agents/</guid>
       <description></description>
     </item>
     

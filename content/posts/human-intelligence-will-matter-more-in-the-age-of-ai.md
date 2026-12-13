@@ -7,139 +7,101 @@ categories: ["technology"]
 description: "Why increasingly powerful AI may make human intelligence more important, rather than less, by amplifying our capabilities and expanding the boundaries of human cognition."
 ---
 
-*If everyone had access to a superintelligent machine, would human intelligence become less important—or more important?*
+*If everyone had access to a superintelligent machine, would human intelligence become less important? I tend to think exactly the opposite.*
 
 ## TL;DR
 
-I believe the rise of AI will make human intelligence more important than ever. AI gives individuals access to unprecedented intellectual power, but the ability to understand, direct, and leverage that power still matters.
+AI does not diminish the value of human intelligence. It shifts its value from solving problems to discovering, redefining, and directing the solution of problems. More importantly, AI may enable us to think at increasingly higher levels of abstraction.
 
-AI also reduces our dependence on traditional professional networks and expands the boundaries of human cognition through better learning, communication, and knowledge organization.
+## 1. What kind of intellectual work is AI replacing?
 
-**AI does not diminish the value of human intelligence. It shifts its value from solving problems to discovering, redefining, and directing the solution of problems.**
+People often say that AI will replace knowledge workers. But what exactly is being replaced?
 
-## 1. The Misconception: AI Diminishes Human Intelligence
+Even a difficult mathematical problem can be a well-defined problem. The ability to solve it does not necessarily tell us what problem we should work on in the first place.
 
-Many people believe AI will replace intellectual workers. I see it differently.
+I tend to divide intellectual work into four levels:
 
-What AI is replacing is not human intelligence itself, but increasingly the intellectual work involved in solving problems that can be sufficiently defined and evaluated. These problems are not necessarily simple. They may involve advanced mathematics, software engineering, or scientific research.
-
-I see intellectual activity as having four interconnected levels:
-
-| Intellectual activity | Fundamental question |
+| Intellectual activity | Question |
 | --- | --- |
-| Problem Execution | How do we solve this problem? |
-| Problem Formulation | How should we define or redefine this problem? |
+| Problem Execution | How do we solve the problem? |
+| Problem Formulation | How should we define or redefine it? |
 | Problem Discovery | What problems have we not yet recognized? |
 | Value Judgment | Which problems are worth solving, and why? |
 
-AI is becoming capable of operating at all four levels. However, as solving problems becomes easier, identifying the right problems and determining what to do with their solutions become increasingly important.
+AI is becoming capable of participating at all four levels. As the cost of solving predefined problems decreases, however, knowledge workers can shift their attention toward open questions, discover new opportunities, and use AI to explore them.
 
-For intellectual workers, the question is not whether they should continue to apply their intelligence, but where they should focus it.
+It is not that human intelligence has become less useful. We need to apply it differently.
 
-Instead of spending most of their time solving predefined problems, they can spend more time exploring open questions, discovering opportunities, and leveraging AI to pursue them.
+## 2. AI as a multiplier of human intelligence
 
-## 2. AI as a Multiplier of Human Intelligence
+Imagine being the CEO of a company with a large number of brilliant engineers. Would having those engineers automatically enable you to build great products?
 
-Imagine giving every individual access to a superintelligent machine capable of reasoning, programming, conducting research, and coordinating the work of specialized agents.
+You do not need to be a better engineer than every engineer in the company. But you need enough intellectual depth to understand their ideas, recognize their significance, and decide what to do with them.
 
-Would everyone become equally capable? I doubt it.
+I think the same applies to AI. If AI tells you something significant but you cannot understand it, you may not even realize that you have been given a valuable idea, let alone know what question to ask next.
 
-Consider the CEO of a company filled with brilliant engineers and scientists. Having such a talented workforce does not guarantee that the company will build the right products. The CEO needs sufficient intellectual depth to understand what those engineers are communicating, recognize the significance of their discoveries, evaluate competing ideas, and direct their collective intelligence toward meaningful objectives.
+In a sense, AI gives each of us the opportunity to become the CEO of our own intellectual organization, with capabilities that might once have required an entire company or research team.
 
-The CEO does not need to be better than every engineer in their respective field. But the CEO's intelligence matters in determining how effectively the organization's intelligence is utilized.
+**Access to intelligence is not the same as the ability to leverage intelligence.** The more powerful AI becomes, the more an intellectually capable and motivated individual may be able to accomplish with it.
 
-I think the same principle applies to individuals working with AI. In effect, AI gives each of us the opportunity to become the CEO of our own intellectual organization.
+## 3. What makes a problem important?
 
-If AI generates an extraordinary insight but its user cannot understand its significance, much of its potential value may be lost. If the user can understand it, ask deeper questions, and connect it with other ideas, that insight may become the starting point for something far more valuable.
+We ultimately solve problems for human beings. So before asking how to solve a problem, we need to understand why it matters to people.
 
-**Access to intelligence is not the same as the ability to leverage intelligence.**
+For instance, we can ask AI to optimize children's academic performance. But is that what children really need? What about their curiosity, psychological well-being, and ability to become independent individuals?
 
-With increasingly capable AI, an intellectually capable and motivated individual could achieve what previously required an entire team or organization. AI may raise the capabilities of everyone while also amplifying differences in what individuals can accomplish.
+AI can analyze human behavior and infer our needs. It can even produce an empathetic response. But that is not necessarily the same as experiencing what another person experiences, understanding their suffering, or genuinely caring about them.
 
-## 3. Understanding What Truly Matters to Humans
+Until machines develop such a capacity for empathy and compassion, I believe humans will continue to play a central role in deciding what problems are truly worth solving.
 
-Discovering an important problem raises a more fundamental question: what makes a problem important?
+## 4. Understanding, trust, and control
 
-Ultimately, we develop technology and solve problems to serve human beings. Identifying the right problems requires a deep understanding of human needs, emotions, aspirations, and values.
+Imagine AI coming up with a physical theory that no human can understand. Would we simply accept it? To someone who cannot understand how it works, it might as well be magic.
 
-Consider education. We could ask AI to optimize children's academic performance. But is academic performance really the most important objective? What about curiosity, psychological well-being, independence, and the ability to develop meaningful relationships?
+We naturally want some control over the things we rely on. Of course, we do not need to understand every detail of a technology, but for consequential decisions, we need enough understanding or reliable evidence to justify our trust and retain meaningful control.
 
-Before we optimize anything, we need to understand what children genuinely need.
+I suspect that as AI advances, there will be situations where we deliberately slow down its adoption because our understanding has not caught up.
 
-AI can analyze human behavior, infer preferences, identify unmet needs, and generate empathetic responses. But reasoning about human experiences is not necessarily the same as living through them, empathizing with others, or genuinely caring about their well-being.
+**Human understanding may become a bottleneck, not because AI is incapable of discovering something, but because we are not yet capable of making sense of it.**
 
-Unless machines develop a genuine capacity for empathy and compassion, I believe humans will remain central to identifying which problems matter and why.
+## 5. AI agents and networking
 
-**Intelligence helps us discover problems. A deep understanding of human needs helps us recognize which problems are worth solving.**
+Today, even if you have a great idea, you may need to know the right people to find suppliers, business partners, or collaborators.
 
-## 4. Human Understanding, Trust, and Control
+What if AI agents could do much of that work for you? They could find relevant expertise, compare suppliers, communicate with other agents, and help coordinate resources.
 
-There is another reason I believe human intelligence will become increasingly important: our desire to understand and remain in control.
+I am not saying that human relationships or trust will become unimportant. Rather, the advantage of having a large personal network as a means of accessing information and resources may diminish.
 
-Imagine AI discovering a new physical theory or developing an engineering solution whose principles are beyond the understanding of any human being.
+If this happens, success may depend less on who you know and more on what you understand, what you envision, and what you can create.
 
-Would we immediately trust and adopt it?
+## 6. AI extends the levels of abstraction we can handle
 
-For someone who wants to understand what is happening, a solution without a comprehensible explanation may appear almost like magic. We may recognize that it works, but still hesitate to rely on it when the consequences matter.
+This brings me back to a more fundamental question: what exactly is intelligence?
 
-This does not mean we must understand every implementation detail. We already rely on many technologies that we cannot fully explain ourselves. However, we need sufficient understanding, reliable evidence, and meaningful control to justify our trust.
+In my previous articles, [Recursive Abstraction: Could Intelligence Be Fractal?](/posts/recursive-abstraction-could-intelligence-be-fractal/) and [From Fractal Intelligence to Abstraction-Aware Looped Transformers](/posts/from-fractal-intelligence-to-abstraction-aware-looped-transformers/), I explored the idea that intelligence may consist of a relatively limited set of fundamental operations, such as comparing, relating, composing, and abstracting, that recur across different levels of abstraction.
 
-As AI becomes more powerful, I suspect there will be situations where humans deliberately slow down the adoption of its discoveries because our understanding has not caught up.
+Think about software engineering. We compose instructions into functions, functions into modules, and modules into systems. At each level, we compare, combine, and evaluate things. What changes is largely the level of abstraction at which we perform those operations.
 
-The limiting factor may no longer be what AI can discover, but what humans can understand, verify, and confidently put into practice.
+Imagine two people with comparable innate cognitive abilities, one living thousands of years ago and the other today. A modern student can learn calculus without having to rediscover it. Did the fundamental mechanisms of human intelligence change, or did accumulated knowledge and better cognitive tools enable us to operate at a higher level of abstraction?
 
-**Human understanding itself may become a bottleneck in realizing the potential of artificial intelligence.**
+If my hypothesis is correct, the growth of intelligence does not necessarily require new fundamental cognitive operations. It can arise from recursively composing and abstracting existing ones.
 
-## 5. AI Agents and the Declining Importance of Networking
-
-Historically, success has depended not only on intelligence but also on who we know and what resources we can access.
-
-An individual with an excellent idea might struggle to find the right suppliers, collaborators, investors, or business partners simply because they lack the necessary connections.
-
-What happens when AI agents can discover relevant expertise, identify business partners, evaluate suppliers, facilitate communication, and coordinate resources on our behalf?
-
-Many of the advantages traditionally associated with professional networking could become more accessible to everyone.
-
-This does not mean human relationships, emotional intelligence, or trust will cease to matter. Rather, the advantage of having personal connections as a means of accessing information and resources may become relatively less important.
-
-Success may depend less on *who you know* and more on *what you understand, what you envision, and what you can create*.
-
-AI could increase the relative importance of human intelligence not only by providing intellectual leverage, but also by lowering some of the barriers that previously prevented individuals from realizing their potential.
-
-## 6. AI Expands the Boundaries of Human Intelligence
-
-Human intelligence is not simply a fixed capacity determined by our biological brains.
-
-Imagine two individuals with comparable innate cognitive abilities, one living thousands of years ago and the other today. Their potential may be similar, but the concepts they can understand and the problems they can solve may be vastly different.
-
-A modern student can learn calculus without having to independently rediscover it. Generations of accumulated knowledge, mathematical notation, and educational tools make that possible.
-
-Language, writing, mathematics, computers, and the internet have progressively expanded the boundaries of human cognition. AI may represent the next major step.
-
-With AI, we have better ways to learn, communicate, organize information, explore unfamiliar disciplines, and examine our own reasoning. We can increasingly explore ideas that would previously have been beyond our individual capabilities.
-
-AI is therefore not merely a machine that performs intellectual work for us. When used to learn and think, it can also help us develop our own intellectual capabilities.
+AI gives us better ways to learn, communicate, organize knowledge, and encapsulate complexity. It allows us to use sophisticated lower-level operations as building blocks for higher-level reasoning. More importantly, it can help us learn and understand those higher levels ourselves, rather than simply outsourcing the thinking.
 
 ```mermaid
 flowchart LR
-    H["Human intelligence"] -->|Better understanding and direction| A["Effective use of AI"]
-    A -->|Learning and cognitive tools| H
+    H["Human intelligence"] -->|Understanding and direction| A["AI"]
+    A -->|Learning and abstraction| H
 ```
 
-This creates a virtuous cycle. Human intelligence enables us to leverage AI more effectively, and AI helps us expand our cognitive boundaries, allowing us to understand and leverage even more sophisticated AI.
+This creates a virtuous cycle: human intelligence enables us to better leverage and develop AI, while AI expands the levels of abstraction at which human intelligence can operate.
 
-The progress of artificial intelligence and the development of human intelligence need not be competing forces. They can reinforce each other.
-
-**AI does not simply amplify human intelligence. It expands the boundaries of what human intelligence can become.**
+**What grows may not be the fundamental repertoire of intelligence itself, but our capacity to abstract and reason at increasingly higher levels.**
 
 ## Conclusion
 
-I do not see the rise of AI as the end of intellectual work. Certain intellectual tasks and occupations may disappear, but that is different from a decline in the importance of human intelligence.
+I do not think AI will make human intelligence less important. It will change the level at which we apply it and give us the means to reach higher levels.
 
-As intellectual resources become more accessible, our ability to understand them, identify meaningful human needs, and direct them toward valuable objectives may become an increasingly important differentiator.
+Of course, some jobs may disappear. But the disappearance of certain intellectual tasks is not the same as a decline in the importance of human intelligence.
 
-At the same time, AI provides us with the tools to expand our own intellectual capabilities.
-
-The more powerful AI becomes, the greater the opportunity for human intelligence to leverage that power.
-
-Perhaps the future is not simply about the evolution of artificial intelligence, but about the co-evolution of human and artificial intelligence.
+I see the future not simply as the evolution of artificial intelligence, but as the co-evolution of human and artificial intelligence.

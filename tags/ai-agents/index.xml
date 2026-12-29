@@ -9,7 +9,16 @@
       <link>https://shelper.github.io/profile.png</link>
     </image>
     <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/tags/ai-agents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agents, Apps, and OS: Rethinking Software Architecture in the AI Age</title>
+      <link>https://shelper.github.io/posts/rethinking-software-architecture-in-the-ai-age/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/posts/rethinking-software-architecture-in-the-ai-age/</guid>
+      <description>Some thoughts on how agents, applications, and operating systems might work together in the AI age.</description>
+    </item>
+    
     <item>
       <title>Human Intelligence Will Matter More in the Age of AI</title>
       <link>https://shelper.github.io/posts/human-intelligence-will-matter-more-in-the-age-of-ai/</link>

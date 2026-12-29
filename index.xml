@@ -9,7 +9,7 @@
       <link>https://shelper.github.io/profile.png</link>
     </image>
     <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://shelper.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Setup Modern Python development</title>
       <link>https://shelper.github.io/posts/setup-modern-python-development/</link>
@@ -48,6 +48,15 @@ open any file on windows in emacs@wsl2 setup org-capture on chrome on windows an
       <guid>https://shelper.github.io/posts/setup-hugo-with-github-pages/</guid>
       <description>I followed this site for setting up hugo blogging on https://github.com/ using github.io, the instruction is little bit confusion, so just to clarify a little bit here.
 the instructions there uses gh-pages branch to publish your site, this is done by the action peaceiris/actions-gh-pages@v3. however, for user/organization.github.io pages, the default branch for publishing is main. so if you use this action, you need to change your page branch to gh-pages and set the directory to /root.</description>
+    </item>
+    
+    <item>
+      <title>Agents, Apps, and OS: Rethinking Software Architecture in the AI Age</title>
+      <link>https://shelper.github.io/posts/rethinking-software-architecture-in-the-ai-age/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://shelper.github.io/posts/rethinking-software-architecture-in-the-ai-age/</guid>
+      <description>Some thoughts on how agents, applications, and operating systems might work together in the AI age.</description>
     </item>
     
     <item>

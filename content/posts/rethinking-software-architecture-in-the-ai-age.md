@@ -48,6 +48,22 @@ Not every tool will be interchangeable, and not every conversion will be lossles
 
 The more clearly these contracts are defined, the easier it becomes to build higher-level abstractions on top of them.
 
+## What Should Follow a Task Across Devices?
+
+Suppose I finish the analysis for my report on a server, edit the report on my laptop, and review it on my phone the following morning. Looking at one of the figures, I have a simple question.
+
+*Did I regenerate this figure after I corrected the input data?*
+
+I could synchronize every file across all three devices and still have trouble answering that question. The figure might have been copied into the report this morning and generated a week ago.
+
+What I really want to know is which revision of the data went into the calculation that produced this particular figure.
+
+I think this suggests a second kind of contract. A capability contract tells an agent what a tool can do. An activity record could tell another agent, perhaps on another device a week later, what the tool actually did.
+
+A small common record might identify who performed an operation, on which device, when, as part of which task, and which revisions it consumed and produced. The analysis tool could keep its own representation of the calculation. My phone might only need the references connecting the figure to that calculation and its inputs.
+
+One design I would like to explore is to keep a journal of authorized events and build a graph of relationships from them. The journal gives me a history of the work. The graph lets me start with a figure in a particular draft and trace it back to the data. If a tool failed to record which input it used, I would want the agent to tell me that the answer is unknown. A timestamp alone is a poor substitute for that missing link.
+
 ## The Operating System as a Security Boundary
 
 When agents can autonomously execute code, access files, invoke services, and create other agents, security becomes a fundamental architectural concern.
@@ -63,6 +79,20 @@ Think of the agent as a project manager. It understands what resources are neede
 Containers, virtual machines, sandboxes, and capability-based security are all existing technologies that could contribute to this architecture.
 
 The important distinction is that the intelligence responsible for planning a task should not be the ultimate authority responsible for enforcing its security boundaries.
+
+## What Should the System Remember?
+
+If I give an agent permission to read a dataset to prepare a report, have I also given it permission to remember what it learned from that dataset and use it on my next project?
+
+I would like to make those decisions separately. In a private session, for example, the system should skip optional recording at the source. And if I later revoke access to a project, the agent should check that restriction when retrieving summaries derived from it. Otherwise, the summary becomes a way around the original restriction.
+
+There is also a subtle difference between remembering what I did and understanding why I did it.
+
+Suppose I replace a high-resolution figure with a smaller one to meet a submission limit. The replacement is an observation. The conclusion that I prefer low-resolution figures is a guess. I certainly wouldn't want my software to gradually learn that preference.
+
+A more useful thing to remember might be the submission limit, along with the instructions it came from and the particular publication it applies to. When those instructions change, the system should be able to find and revisit the assumption.
+
+I suspect that deciding what to forget, and when to ask me, will be one of the harder problems in personalizing software.
 
 ## From On-Demand UI to Evolving Software
 
@@ -83,6 +113,8 @@ A few weeks later, I need to process another type of document. Rather than gener
 One possible implementation is to create vector embeddings representing the purpose, functionality, and structure of previously generated interfaces. When a new task arrives, its semantic representation can be used to retrieve similar interfaces. The agent can then determine whether an existing interface is sufficient or needs modification.
 
 If I find something missing, I can simply ask the agent to add it.
+
+I would expect the interface to remember how I like to review documents. Opening it for a new project should still require a fresh check of which documents it can access.
 
 The modified interface becomes a new version, with its own embedding. We could even introduce concepts from version control, allowing interfaces to branch, evolve, and revert to earlier versions.
 
@@ -149,6 +181,8 @@ As I discussed in my previous article on human intelligence in the AI era, the a
 Many of the technologies needed for this vision already exist in some form. What interests me is how we might reorganize them into a different computing paradigm.
 
 An AI-native operating system could provide the security and execution infrastructure, while standardized contracts allow software capabilities to be discovered and composed. Agents could organize those capabilities around human intentions, and user interfaces could be generated, reused, and gradually evolved through everyday work.
+
+One test I would give such a system is to open my report a month later, with a different agent, and ask which figures need to be regenerated. How much of my work would I have to explain all over again?
 
 For decades, we have been learning to work with the abstractions provided by computers.
 
